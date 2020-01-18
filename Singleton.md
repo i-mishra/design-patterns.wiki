@@ -1,10 +1,11 @@
 # About
 The singleton pattern is a design pattern that restricts the instantiation of a class to single object only. An implementation of the singleton pattern must:
-    - ensure that only one instance of the singleton class ever exists; and
-    - provide global access to that instance.
+- ensure that only one instance of the singleton class ever exists; and
+- provide global access to that instance.
+
 Typically, this is done by:
-    - declaring all constructors of the class to be private; and
-    - providing a static method that returns a reference to the instance.
+- declaring all constructors of the class to be private; and
+- providing a static method that returns a reference to the instance.
 
 # Flawed Approach 1
 ```
@@ -42,7 +43,7 @@ class Singleton
 ```
 **Problem**: Here, synchronization would come into play for every call to getInstance() method which is expensive and may decrease the performance of your program. However if performance of getInstance() is not critical for your application this method provides a clean and simple solution.
 
-# Eager initialization approach:
+# Eager initialization approach
 ```
 class Singleton 
 { 
@@ -53,7 +54,7 @@ class Singleton
     } 
 } 
 ```
-Eager initialization; Best approach if lazy-initialization is not mandatory; Use this method only when your singleton class is light and is used throughout the execution of your program.
+**Eager initialization**; Best approach if lazy-initialization is not mandatory; Use this method only when your singleton class is light and is used throughout the execution of your program.
 
 # Lazy initialization approach
 ```
@@ -80,4 +81,4 @@ class Singleton
     } 
 } 
 ```
-Lazy loading; Synchronisation comes into picture, only for the first call.
+**Lazy loading**; Synchronisation comes into picture, only for the first call.
