@@ -1,5 +1,5 @@
 # About
-The singleton pattern is a design pattern that restricts the instanciation of a class to single object. An implementation of the singleton pattern must:
+The singleton pattern is a design pattern that restricts the instantiation of a class to single object only. An implementation of the singleton pattern must:
     - ensure that only one instance of the singleton class ever exists; and
     - provide global access to that instance.
 Typically, this is done by:
@@ -24,25 +24,23 @@ class Singleton
     } 
 } 
 ```
-Problem: It is not thread safe. 
+**Problem:** It is not thread safe. 
 # Flawed Approach 2
 ```
 class Singleton 
 { 
     private static Singleton obj; 
-  
     private Singleton() {} 
   
     // Only one thread can execute this at a time 
-    public static synchronized Singleton getInstance() 
-    { 
+    public static synchronized Singleton getInstance() { 
         if (obj==null) 
             obj = new Singleton(); 
         return obj; 
     } 
 } 
 ```
-Problem: Using synchronized every time while creating the singleton object is expensive and may decrease the performance of your program. However if performance of getInstance() is not critical for your application this method provides a clean and simple solution.
+**Problem**: Here, synchronization would come into play for every call to getInstance() method which is expensive and may decrease the performance of your program. However if performance of getInstance() is not critical for your application this method provides a clean and simple solution.
 
 # Eager initialization approach:
 ```
