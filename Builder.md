@@ -15,75 +15,105 @@ Creating and assembling the parts of a complex object directly within a class is
 
 # Sample Example
 Builder pattern allows you to split the initialization of a complex immutable object into multiple, self-explaining instructions. Let’s see how we can implement builder design pattern in java:
-- First of all you need to create a static nested class and then copy all the arguments from the outer class to the Builder class. We should follow the naming convention and if the class name is Computer then builder class should be named as ComputerBuilder.
+- First of all you need to create a static nested class and then copy all the arguments from the outer class to the Builder class. We should follow the naming convention and if the class name is User then builder class should be named as UserBuilder.
 - Builder class should have a public constructor with all the REQUIRED attributes as parameters.
 - Builder class should have methods to set the optional parameters and it should return the same Builder object after setting the optional attribute.
 - The final step is to provide a build() method in the builder class that will return the Object needed by client program. For this we need to have a private constructor in the Class with Builder class as argument.
 
 ```
-public class Computer {
-	
-	//required parameters
-	private String HDD;
-	private String RAM;
-	
-	//optional parameters
-	private boolean isGraphicsCardEnabled;
-	private boolean isBluetoothEnabled;
-	
-	public String getHDD() {
-		return HDD;
-	}
+public class User {
+    //All final attributes
+    private final String firstName; // required
+    private final String lastName; // required
+    private final int age; // optional
+    private final String phone; // optional
+    private final String address; // optional
+ 
+    private User(UserBuilder builder) {
+        this.firstName = builder.firstName;
+        this.lastName = builder.lastName;
+        this.age = builder.age;
+        this.phone = builder.phone;
+        this.address = builder.address;
+    }
+ 
+    //All getter, and NO setter to provide immutability
+    public String getFirstName() {
+        return firstName;
+    }
+    public String getLastName() {
+        return lastName;
+    }
+    public int getAge() {
+        return age;
+    }
+    public String getPhone() {
+        return phone;
+    }
+    public String getAddress() {
+        return address;
+    }
+ 
+    @Override
+    public String toString() {
+        return "User: "+this.firstName+", "+this.lastName+", "+this.age+", "+this.phone+", "+this.address;
+    }
+ 
+    public static class UserBuilder {
+        private final String firstName;
+        private final String lastName;
+        private int age;
+        private String phone;
+        private String address;
+ 
+        public UserBuilder(String firstName, String lastName) {
+            this.firstName = firstName;
+            this.lastName = lastName;
+        }
+        public UserBuilder age(int age) {
+            this.age = age;
+            return this;
+        }
+        public UserBuilder phone(String phone) {
+            this.phone = phone;
+            return this;
+        }
+        public UserBuilder address(String address) {
+            this.address = address;
+            return this;
+        }
 
-	public String getRAM() {
-		return RAM;
-	}
+        //Return the finally constructed User object
+        public User build() {
+            User user =  new User(this);
+            validateUserObject(user);
+            return user;
+        }
+        private void validateUserObject(User user) {
+            //Do some basic validations to check 
+            //if user object does not break any assumption of system
+        }
+    }
+}
+```
 
-	public boolean isGraphicsCardEnabled() {
-		return isGraphicsCardEnabled;
-	}
-
-	public boolean isBluetoothEnabled() {
-		return isBluetoothEnabled;
-	}
-	
-	private Computer(ComputerBuilder builder) {
-		this.HDD=builder.HDD;
-		this.RAM=builder.RAM;
-		this.isGraphicsCardEnabled=builder.isGraphicsCardEnabled;
-		this.isBluetoothEnabled=builder.isBluetoothEnabled;
-	}
-	
-	//Builder Class
-	public static class ComputerBuilder{
-
-		// required parameters
-		private String HDD;
-		private String RAM;
-
-		// optional parameters
-		private boolean isGraphicsCardEnabled;
-		private boolean isBluetoothEnabled;
-		
-		public ComputerBuilder(String hdd, String ram){
-			this.HDD=hdd;
-			this.RAM=ram;
-		}
-
-		public ComputerBuilder setGraphicsCardEnabled(boolean isGraphicsCardEnabled) {
-			this.isGraphicsCardEnabled = isGraphicsCardEnabled;
-			return this;
-		}
-
-		public ComputerBuilder setBluetoothEnabled(boolean isBluetoothEnabled) {
-			this.isBluetoothEnabled = isBluetoothEnabled;
-			return this;
-		}
-		
-		public Computer build(){
-			return new Computer(this);
-		}
-	}
+And below is the way, we will use the UserBuilder in our code:
+```
+public static void main(String[] args) {
+    User user1 = new User.UserBuilder("Lokesh", "Gupta")
+    .age(30)
+    .phone("1234567")
+    .address("Fake address 1234")
+    .build();
+ 
+    User user2 = new User.UserBuilder("Jack", "Reacher")
+    .age(40)
+    .phone("5655")
+    //no address
+    .build();
+ 
+    System.out.println(user1);
+    System.out.println(user2);
 }
 ```
 # Q&A
@@ -92,4 +122,7 @@ public class Computer {
 	- in builder pattern your build method can have all the kind of checks to ensure the consistency/validity of variable values (which is missing in chained approach - an extra validity method can be called after doing everything but that's not a clean approach as user may forget doing so).
 	- client code with builder is less verbose, as you do not need to write objectName for calling the setter methods. This is especially helpful if you have large number of variable.
 
+- are there other variations of builder pattern implementation? => yes, there are several
+* In some cases, in client code you would like to mention directly the product name (without going through each specific build process). In this case, one extra layer of encapsulation is needed and thus the implementation changes. e.g. [wiki example](https://en.wikipedia.org/wiki/Builder_pattern#Examples)
+* In cases, when object building process must be in some set of sequence (like building a complex JSON structure)
 - fluent builder pattern? is it for building something like json-structure?
