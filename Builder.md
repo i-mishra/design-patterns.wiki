@@ -124,5 +124,5 @@ public static void main(String[] args) {
 
 - are there other variations of builder pattern implementation? => yes, there are several
 * In some cases, in client code you would like to mention directly the product name (without going through each specific build process). In this case, one extra layer of encapsulation is needed and thus the implementation changes. e.g. [wiki example](https://en.wikipedia.org/wiki/Builder_pattern#Examples)
-* In cases, when object building process must be in some set of sequence (like building a complex JSON structure)
+* In cases, when object building process must be in some set of sequence (like building a complex JSON structure). E.g. fluent builder pattern described [here](https://dzone.com/articles/fluent-builder-pattern).
 - fluent builder pattern? is it for building something like json-structure?
