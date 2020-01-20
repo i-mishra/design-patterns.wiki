@@ -11,83 +11,71 @@ The Factory Method pattern is generally used in the following situations:
 # Sample Example
 ### Superclass
 ```
-public abstract class Computer {	
-	public abstract String getRAM();
-	public abstract String getHDD();
-	public abstract String getCPU();
-	
-	@Override
-	public String toString(){
-		return "RAM= "+this.getRAM()+", HDD="+this.getHDD()+", CPU="+this.getCPU();
-	}
+public interface Shape {
+   void draw();
 }
 ```
 ### Sub-classes
 ```
-public class PC extends Computer {
-	private String ram;
-	private String hdd;
-	private String cpu;
-	
-	public PC(String ram, String hdd, String cpu){
-		this.ram=ram;
-		this.hdd=hdd;
-		this.cpu=cpu;
-	}
-
-	@Override
-	public String getRAM() {
-		return this.ram;
-	}
-
-	@Override
-	public String getHDD() {
-		return this.hdd;
-	}
-
-	@Override
-	public String getCPU() {
-		return this.cpu;
-	}
+public class Rectangle implements Shape {
+   @Override
+   public void draw() {
+      System.out.println("Inside Rectangle::draw() method.");
+   }
 }
 ```
 
 ```
-public class Server extends Computer {
-	private String ram;
-	private String hdd;
-	private String cpu;
-	
-	public Server(String ram, String hdd, String cpu){
-		this.ram=ram;
-		this.hdd=hdd;
-		this.cpu=cpu;
-	}
-
-	@Override
-	public String getRAM() {
-		return this.ram;
-	}
-
-	@Override
-	public String getHDD() {
-		return this.hdd;
-	}
-
-	@Override
-	public String getCPU() {
-		return this.cpu;
-	}
+public class Square implements Shape {
+   @Override
+   public void draw() {
+      System.out.println("Inside Square::draw() method.");
+   }
 }
 ```
-### Factory Class
+
 ```
-public class ComputerFactory {
-	public static Computer getComputer(String type, String ram, String hdd, String cpu){
-		if("PC".equalsIgnoreCase(type)) return new PC(ram, hdd, cpu);
-		else if("Server".equalsIgnoreCase(type)) return new Server(ram, hdd, cpu);
-		return null;
-	}
+public class Circle implements Shape {
+   @Override
+   public void draw() {
+      System.out.println("Inside Circle::draw() method.");
+   }
+}
+```
+### Class containing Factory Method
+```
+public class ShapeFactory {
+   //use getShape method to get object of type shape 
+   public Shape getShape(String shapeType){
+      if(shapeType == null){
+         return null;
+      }		
+      if(shapeType.equalsIgnoreCase("CIRCLE")){
+         return new Circle();
+      } else if(shapeType.equalsIgnoreCase("RECTANGLE")){
+         return new Rectangle();  
+      } else if(shapeType.equalsIgnoreCase("SQUARE")){
+         return new Square();
+      }
+      return null;
+   }
+}
+```
+### Client code
+```
+public class FactoryPatternDemo {
+   public static void main(String[] args) {
+      ShapeFactory shapeFactory = new ShapeFactory();
+
+      Shape shape1 = shapeFactory.getShape("CIRCLE");
+      shape1.draw();
+
+      Shape shape2 = shapeFactory.getShape("RECTANGLE");
+      shape2.draw();
+
+      Shape shape3 = shapeFactory.getShape("SQUARE");
+      shape3.draw();
+   }
 }
 ```
 
