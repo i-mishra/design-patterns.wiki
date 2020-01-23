@@ -26,7 +26,7 @@ In observer pattern an object, called the subject, maintains a list of its depen
 
 ### Example
 ```
-    //Object or event-sink
+    //Object (or event-sink) interface
     public interface Observer {
         void update(String event);
     }
@@ -40,7 +40,7 @@ In observer pattern an object, called the subject, maintains a list of its depen
         }
     }
 
-	//Concrete object implementation
+    //Concrete object implementation
     public class AnotherObserver implements Observer{
         void update(String event){
         	System.out.println("Inside AnotherObserver ... event = " + event);
@@ -49,7 +49,7 @@ In observer pattern an object, called the subject, maintains a list of its depen
 ```
 
 ```
-        //Subject or event-source
+        //Subject (or event-source)
 	class EventSource {	  
 	    private final List<Observer> observers = new ArrayList<>();
 	  
